@@ -29,6 +29,6 @@ app.use('/uploads', express.static( 'uploads'));
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 })
-app.use('/home', (req, res) => {
+app.use('/', (req, res) => {
     res.send('<h1>Welcone to suby!</h1>');
 })
