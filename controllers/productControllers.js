@@ -24,6 +24,7 @@ const Firm = require('../models/Firm');
         if (!firm) {
             return res.status(404).json({message: 'Firm not found'});
         }
+        const resturantName = firm.firmname;
         const product = new Product({
             productName,
             price,
@@ -37,7 +38,7 @@ const Firm = require('../models/Firm');
          firm.products.push(savedProduct);
         
         await firm.save();
-        res.status(201).json({message: 'Product added successfully',savedProduct});
+        res.status(201).json({resturantName, savedProduct});
     }
     catch(err){
         console.error(err);
@@ -53,7 +54,19 @@ const getProductByFirm = async (req, res) => {
     const products = await Product.find({firm: firmId});
     res.status(200).json({products});
 }
+const deleteProductById = async (req, res) => {
+    try{
+       const productId = req.params.productId;
+       const deletedProduct = await Product.findByIdAndDelete(productId);
+       if(!deletedProduct){
+        return res.status(404).json({message: 'Product not found'});
+       }
+    }catch(err){
+        console.error(err);
+        res.status(500).json({message: 'Server error'});
+    }
+}
 
-    module.exports = {addProduct:[upload.single('image'), addProduct],getProductByFirm};
+    module.exports = {addProduct:[upload.single('image'), addProduct],getProductByFirm, deleteProductById};
 
     

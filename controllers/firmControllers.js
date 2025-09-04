@@ -40,9 +40,12 @@ const deleteFirmById = async (req, res) => {
     try{
     const firmId = req.params.firmId;
     const deletedFirm = await Firm.findByIdAndDelete(firmId);
+    if(!deletedFirm){
+        return res.status(404).json({message: 'Firm not found'});
+    }
     }catch(err) {
 console.error(err);
 res.status(500).json({ message: 'Serverror' });
     }
 }
-module.exports = {addfirm:[upload.single('image'), addfirm]};
+module.exports = {addfirm:[upload.single('image'), addfirm], deleteFirmById};
