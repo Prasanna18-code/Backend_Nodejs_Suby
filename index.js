@@ -8,7 +8,9 @@ const vendorRoutes = require('./routes/vendorRoutes');
 const mongoose = require('mongoose');
 const firmRoutes = require('./routes/firmRoutes');
 const productRoutes = require('./routes/productRoutes');
-const PORT = 4000;
+const path = require('path');
+const cors = require('cors');
+const PORT = process.env.PORT || 4000;
 dotenv.config();
 mongoose.connect(process.env.MONGO_URI)
 .then(() => 
@@ -19,6 +21,7 @@ app.use(bodyParser.json());
 app.use('/vendor', vendorRoutes);
 app.use('/firm', firmRoutes);
 app.use('/product', productRoutes);
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 
 app.listen(PORT, () => {
