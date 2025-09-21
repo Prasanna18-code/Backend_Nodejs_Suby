@@ -24,7 +24,7 @@ const firmSchema = new mongoose.Schema({
          type: [
             {
                 type: String,
-                enum: ['north-indian','south-indian','chinese','bakery']
+                enum: ['south-indian','north-indian','chinese','bakery']
             }
          ]
     },
